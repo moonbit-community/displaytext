@@ -147,12 +147,7 @@ fn flush_pending_unit(
   display_column : Int32,
 ) -> Int32 {
   units.push(
-    make_display_unit(
-      source.clamped_view(start~, end~),
-      width,
-      units.length(),
-      display_column,
-    ),
+    make_display_unit(source[start:end], width, units.length(), display_column),
   )
   display_column + width
 }
@@ -189,7 +184,7 @@ fn display_units_for(source : String, cjk : Bool) -> Array[DisplayUnit] {
     } else {
       let next_end = grapheme.start_offset() + grapheme.length()
       let combined_width = @unicodewidth.str_width(
-        source.clamped_view(start=pending_start, end=next_end),
+        source[pending_start:next_end],
         cjk~,
       )
       if combined_width == pending_width + grapheme_width {
@@ -453,7 +448,7 @@ pub fn DisplayText::view(
     let end_text = self.units[end - 1].text()
     end_text.start_offset() + end_text.length()
   }
-  self.text.clamped_view(start=start_offset, end=end_offset)
+  self.text[start_offset:end_offset]
 }
 
 ///|
